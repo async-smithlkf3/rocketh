@@ -70,20 +70,22 @@ WalletSubProvider.prototype.handleRequest = async function(payload, next, end) {
             return end(new Error('gas not specified'));
         }
 
-        const gasPrice = rawTx.gasPrice || await this.fetchGasPrice();
-        const balance = await this.fetchBalance(from);
+        const gasPrice = ethers.utils.hexlify(rawTx.gasPrice || await this.fetchGasPrice());
+        const gas = ethers.utils.hexlify(rawTx.gas);
+        const balance = ethers.utils.hexlify(await this.fetchBalance(from));
+
+        const balanceBN = new BN(balance.slice(2), 'hex');
         
-        const balanceBN = new BN(balance);
-        const gasPriceBN = new BN(gasPrice);
-        const gasBN = new BN(rawTx.gas);
+        const gasPriceBN = new BN(gasPrice.slice(2), 'hex');
+        const gasBN = new BN(gas.slice(2), 'hex');
 
         const balanceRequiredBN = gasPriceBN.mul(gasBN);
         
         if(balanceBN.lt(balanceRequiredBN)) {
             return end(new Error('Not enough balance: ' 
                 + balanceRequiredBN.toString(10)
-                + '( '  + gasBN.toString(10)  + 'gas x ' + gasPriceBN.toString(10) + 'gasPrice'
-                + ') > ' + balanceBN.toString(10)));
+                + '( '  + gasBN.toString(10)  + ' gas x ' + gasPriceBN.toString(10) + ' gasPrice'
+                + ' ) > ' + balanceBN.toString(10)));
         }
 
         const nonce = await this.fetchNonce(from);
