@@ -1,6 +1,6 @@
 {
 	"name": "rocketh-deploy-proxy",
-	"version": "0.6.0",
+	"version": "0.6.1",
 	"description": "provide proxy-enabled deploy function for rocketh",
 	"publishConfig": {
 		"access": "public"
@@ -10,20 +10,20 @@
 	"module": "dist/index.js",
 	"types": "dist/index.d.ts",
 	"devDependencies": {
-		"abitype": "^0.7.1",
+		"abitype": "^0.8.11",
 		"eip-1193": "^0.4.7",
-		"rimraf": "^4.4.1",
+		"rimraf": "^5.0.1",
 		"rocketh": "workspace:*",
-		"tsup": "^6.7.0",
-		"typescript": "^5.0.4"
+		"tsup": "^7.1.0",
+		"typescript": "^5.1.3"
 	},
 	"peerDependencies": {
 		"rocketh": "workspace:*"
 	},
 	"dependencies": {
 		"rocketh-deploy": "workspace:*",
-		"solidity-proxy": "^0.0.0",
-		"viem": "^0.3.50"
+		"solidity-proxy": "^0.1.0",
+		"viem": "^1.1.7"
 	},
 	"scripts": {
 		"build": "rimraf dist && tsup src/index.ts --dts --format esm,cjs",
